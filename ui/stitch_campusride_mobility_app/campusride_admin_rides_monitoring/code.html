@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusRide | Admin Rides</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#dce2f3",
+                    "inverse-surface": "#2a313d",
+                    "secondary-fixed-dim": "#c0c6db",
+                    "tertiary": "#a42f46",
+                    "outline-variant": "#e5bdbe",
+                    "tertiary-container": "#c5485d",
+                    "background": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#404758",
+                    "tertiary-fixed-dim": "#ffb2b9",
+                    "on-primary-container": "#fffaf9",
+                    "outline": "#906f70",
+                    "surface-container-high": "#e2e8f8",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#5c6274",
+                    "secondary-fixed": "#dce2f7",
+                    "primary-fixed-dim": "#ffb3b6",
+                    "secondary-container": "#d9dff5",
+                    "surface-variant": "#dce2f3",
+                    "on-surface-variant": "#5c3f40",
+                    "on-tertiary-fixed-variant": "#891933",
+                    "on-tertiary-fixed": "#400010",
+                    "tertiary-fixed": "#ffdadc",
+                    "on-tertiary-container": "#fffaf9",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#ffb3b6",
+                    "surface-tint": "#be0037",
+                    "on-secondary-fixed": "#141b2b",
+                    "on-primary-fixed-variant": "#920028",
+                    "surface-bright": "#f9f9ff",
+                    "primary-container": "#e11d48",
+                    "on-surface": "#151c27",
+                    "on-error": "#ffffff",
+                    "primary": "#b80035",
+                    "surface-container-low": "#f0f3ff",
+                    "secondary": "#575e70",
+                    "primary-fixed": "#ffdada",
+                    "surface": "#f9f9ff",
+                    "surface-container": "#e7eefe",
+                    "on-background": "#151c27",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d3daea",
+                    "on-primary-fixed": "#40000c",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sheet-padding": "20px",
+                    "stack-md": "16px",
+                    "stack-lg": "24px",
+                    "page-margin": "16px",
+                    "gutter": "12px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "display-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["15px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "display-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-status-glow {
+            box-shadow: 0 0 12px rgba(184, 0, 53, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #dce2f3;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden">
+<!-- Navigation Drawer (Desktop SideNav) -->
+<aside class="hidden lg:flex flex-col h-screen fixed left-0 top-0 w-64 bg-inverse-surface py-stack-lg z-50 shadow-2xl">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white">directions_car</span>
+</div>
+<span class="font-display-lg text-display-lg font-black text-primary-fixed">CampusRide</span>
+</div>
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="Admin" class="w-full h-full object-cover" data-alt="A professional close-up avatar of a modern administrator with clean-cut features and a focused expression. The image has a bright, airy background with soft lighting, reflecting a corporate modern aesthetic with high-quality digital rendering. The overall color palette is neutral with subtle warm undertones to fit a premium service environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkdIlZgUn7nwr25s1ndCwua6BDefYjS1xooDeUQGrX5iVnfQP4FzSG8OuGcDR4MY174vbZORZUjdCMKB0pyUn7L2g7BiCiCIMk_h4ucUVPdEnN9nyBmzQC7XGZM-FxVSP8bUwdpC8E0JaWSIGLy5jusjQURUuCh977la-2zNcWkKlKuxhE3_Pua0Y1FMjlQcBY7-EQs1Bb_snM1u0xscQ4jqnRAoMpfSzMFqbEHc_z-_ybwfnD64u9DaCFCVUuXOUrb42AgzW1FoU"/>
+</div>
+<div class="flex flex-col overflow-hidden">
+<span class="font-label-md text-label-md text-primary-fixed truncate">CampusRide Admin</span>
+<span class="text-[11px] text-secondary-fixed-dim uppercase tracking-wider font-bold">Global Controller</span>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg mx-2 my-1 px-4 py-3 transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg mx-2 my-1 px-4 py-3 transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined">directions_bus</span>
+<span class="font-label-md text-label-md">Fleet Management</span>
+</a>
+<a class="flex items-center gap-3 bg-primary text-on-primary rounded-lg mx-2 my-1 px-4 py-3 transition-colors duration-200 ease-in-out shadow-lg" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">Rides Log</span>
+</a>
+<a class="flex items-center gap-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg mx-2 my-1 px-4 py-3 transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Drivers</span>
+</a>
+<a class="flex items-center gap-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg mx-2 my-1 px-4 py-3 transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg mx-2 my-1 px-4 py-3 transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<a class="flex items-center gap-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg mx-2 my-1 px-4 py-3 transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 h-screen flex flex-col relative overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 lg:left-64 right-0 z-40 bg-white/80 backdrop-blur-md px-page-margin py-4 flex justify-between items-center shadow-sm">
+<div class="flex items-center gap-4">
+<button class="lg:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display-md text-display-md font-bold text-primary">Rides Monitoring</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs">
+                    AD
+                </div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="mt-20 px-page-margin pb-24 lg:pb-8 flex-1 overflow-y-auto custom-scrollbar">
+<!-- Filters Bento Section -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+<!-- Status Filter Chips -->
+<div class="md:col-span-3 bg-white p-4 rounded-xl shadow-sm border border-outline-variant/30 flex items-center justify-between">
+<div class="flex gap-2 overflow-x-auto no-scrollbar">
+<button class="px-5 py-2 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md transition-all whitespace-nowrap">All Rides</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-primary/10 hover:text-primary font-label-md text-label-md transition-all whitespace-nowrap">Active</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-primary/10 hover:text-primary font-label-md text-label-md transition-all whitespace-nowrap">Completed</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-primary/10 hover:text-primary font-label-md text-label-md transition-all whitespace-nowrap">Cancelled</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-primary/10 hover:text-primary font-label-md text-label-md transition-all whitespace-nowrap">Scheduled</button>
+</div>
+<div class="hidden sm:flex items-center gap-2 border-l border-outline-variant/30 pl-4 ml-4">
+<span class="material-symbols-outlined text-outline">calendar_today</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Today</span>
+<span class="material-symbols-outlined text-outline text-sm">expand_more</span>
+</div>
+</div>
+<!-- Search Box -->
+<div class="bg-white p-2 rounded-xl shadow-sm border border-outline-variant/30 flex items-center gap-2 px-4 focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-body-md placeholder:text-outline/60" placeholder="Search Ride ID or Rider..." type="text"/>
+</div>
+</div>
+<!-- Stats Overview (Subtle Cards) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+<div class="bg-primary/5 p-4 rounded-xl border border-primary/10">
+<p class="text-label-sm font-label-sm text-primary uppercase tracking-wider mb-1">Live Rides</p>
+<p class="text-display-md font-display-md text-on-surface">42</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/20">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Completed Today</p>
+<p class="text-display-md font-display-md text-on-surface">1,284</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/20">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Cancellation Rate</p>
+<p class="text-display-md font-display-md text-on-surface">1.2%</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/20">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Total Revenue</p>
+<p class="text-display-md font-display-md text-on-surface">$12,490</p>
+</div>
+</div>
+<!-- Sleek Rides Table -->
+<div class="bg-white rounded-2xl shadow-sm border border-outline-variant/30 overflow-hidden">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low/50">
+<tr>
+<th class="px-6 py-4 text-label-sm font-label-md text-on-surface-variant uppercase tracking-wider">Ride ID</th>
+<th class="px-6 py-4 text-label-sm font-label-md text-on-surface-variant uppercase tracking-wider">Rider</th>
+<th class="px-6 py-4 text-label-sm font-label-md text-on-surface-variant uppercase tracking-wider">Operator</th>
+<th class="px-6 py-4 text-label-sm font-label-md text-on-surface-variant uppercase tracking-wider">Route</th>
+<th class="px-6 py-4 text-label-sm font-label-md text-on-surface-variant uppercase tracking-wider">Fare</th>
+<th class="px-6 py-4 text-label-sm font-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-label-sm font-label-md text-on-surface-variant uppercase tracking-wider"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<!-- Active Ride Row -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 font-mono text-xs text-primary font-bold">#CR-9201</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center text-primary font-bold text-[10px]">JD</div>
+<div>
+<p class="text-body-md font-title-sm text-on-surface">Jane Doe</p>
+<p class="text-[11px] text-outline">Student ID: 48102</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface font-medium">Mike Johnson</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-0.5">
+<span class="text-xs text-outline flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Science Bldg
+                                        </span>
+<span class="text-xs text-outline flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-inverse-surface"></span> Main Dorms
+                                        </span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface font-bold">$12.50</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-white text-[11px] font-bold uppercase active-status-glow">
+<span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Completed Ride Row -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5 font-mono text-xs text-on-surface-variant font-medium">#CR-9198</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-[10px]">AS</div>
+<div>
+<p class="text-body-md font-title-sm text-on-surface">Alex Smith</p>
+<p class="text-[11px] text-outline">Student ID: 42930</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface font-medium">Sarah Lee</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-0.5">
+<span class="text-xs text-outline">Central Library</span>
+<span class="text-xs text-outline">South Gate</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface font-bold">$8.20</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 text-[11px] font-bold uppercase">
+                                        Completed
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Another Completed Ride -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5 font-mono text-xs text-on-surface-variant font-medium">#CR-9197</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold text-[10px]">RK</div>
+<div>
+<p class="text-body-md font-title-sm text-on-surface">Ryan Kim</p>
+<p class="text-[11px] text-outline">Staff ID: 10229</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface font-medium">AutoDrive v2</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-0.5">
+<span class="text-xs text-outline">North Parking</span>
+<span class="text-xs text-outline">Admin Block</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface font-bold">$5.00</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 text-[11px] font-bold uppercase">
+                                        Completed
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Cancelled Ride Row -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5 font-mono text-xs text-on-surface-variant font-medium">#CR-9195</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 font-bold text-[10px]">MT</div>
+<div>
+<p class="text-body-md font-title-sm text-on-surface">Maria Taylor</p>
+<p class="text-[11px] text-outline">Student ID: 55012</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant/50 font-medium">N/A</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-0.5 opacity-50">
+<span class="text-xs text-outline">Sports Complex</span>
+<span class="text-xs text-outline">West Dorms</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant font-bold">$0.00</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-red-600 text-[11px] font-bold uppercase">
+                                        Cancelled
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Another Active Ride -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 font-mono text-xs text-primary font-bold">#CR-9192</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold text-[10px]">BW</div>
+<div>
+<p class="text-body-md font-title-sm text-on-surface">Ben White</p>
+<p class="text-[11px] text-outline">Student ID: 41005</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface font-medium">Chris Evans</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-0.5">
+<span class="text-xs text-outline flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Student Union
+                                        </span>
+<span class="text-xs text-outline flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-inverse-surface"></span> Gym
+                                        </span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface font-bold">$15.75</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-white text-[11px] font-bold uppercase active-status-glow">
+<span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-surface-container-low/30 border-t border-outline-variant/20 flex items-center justify-between">
+<p class="text-label-sm font-label-sm text-on-surface-variant">Showing 1 to 5 of 1,284 entries</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-white border border-outline-variant/30 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-white border border-outline-variant/30 text-on-surface-variant text-xs hover:border-primary transition-colors">2</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-white border border-outline-variant/30 text-on-surface-variant text-xs hover:border-primary transition-colors">3</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-white border border-outline-variant/30 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Refresh Button (Admin contextual FAB) -->
+<button class="fixed bottom-20 lg:bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-transform group overflow-hidden z-50">
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform duration-500">refresh</span>
+<div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface rounded-t-xl shadow-[0_-4px_12px_rgba(0,0,0,0.05)] border-t border-outline-variant/10">
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant group">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 group">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-sm text-label-sm">Rides</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant group">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-label-sm">Stats</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant group">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</nav>
+</main>
+<script>
+        // Simple micro-interaction for rows
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', () => {
+                row.classList.add('scale-[0.99]');
+                setTimeout(() => row.classList.remove('scale-[0.99]'), 100);
+            });
+        });
+
+        // Filter chips interaction
+        const chips = document.querySelectorAll('.no-scrollbar button');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+                    c.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+                });
+                chip.classList.add('bg-secondary-container', 'text-on-secondary-container');
+                chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

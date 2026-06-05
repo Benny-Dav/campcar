@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusRide Admin - Ride Detail Audit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#dce2f3",
+                    "inverse-surface": "#2a313d",
+                    "secondary-fixed-dim": "#c0c6db",
+                    "tertiary": "#a42f46",
+                    "outline-variant": "#e5bdbe",
+                    "tertiary-container": "#c5485d",
+                    "background": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#404758",
+                    "tertiary-fixed-dim": "#ffb2b9",
+                    "on-primary-container": "#fffaf9",
+                    "outline": "#906f70",
+                    "surface-container-high": "#e2e8f8",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#5c6274",
+                    "secondary-fixed": "#dce2f7",
+                    "primary-fixed-dim": "#ffb3b6",
+                    "secondary-container": "#d9dff5",
+                    "surface-variant": "#dce2f3",
+                    "on-surface-variant": "#5c3f40",
+                    "on-tertiary-fixed-variant": "#891933",
+                    "on-tertiary-fixed": "#400010",
+                    "tertiary-fixed": "#ffdadc",
+                    "on-tertiary-container": "#fffaf9",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#ffb3b6",
+                    "surface-tint": "#be0037",
+                    "on-secondary-fixed": "#141b2b",
+                    "on-primary-fixed-variant": "#920028",
+                    "surface-bright": "#f9f9ff",
+                    "primary-container": "#e11d48",
+                    "on-surface": "#151c27",
+                    "on-error": "#ffffff",
+                    "primary": "#b80035",
+                    "surface-container-low": "#f0f3ff",
+                    "secondary": "#575e70",
+                    "primary-fixed": "#ffdada",
+                    "surface": "#f9f9ff",
+                    "surface-container": "#e7eefe",
+                    "on-background": "#151c27",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d3daea",
+                    "on-primary-fixed": "#40000c",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sheet-padding": "20px",
+                    "stack-md": "16px",
+                    "stack-lg": "24px",
+                    "page-margin": "16px",
+                    "gutter": "12px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "display-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["15px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "display-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .audit-line::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: 0;
+            width: 2px;
+            background: #dce2f3;
+        }
+        .audit-line:last-child::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-x-hidden">
+<!-- Sidebar Shell (NavigationDrawer) -->
+<aside class="hidden lg:flex fixed left-0 top-0 h-full w-64 flex-col py-stack-lg bg-inverse-surface dark:bg-surface-container-lowest shadow-xl z-50">
+<div class="px-6 mb-8">
+<h1 class="font-display-lg text-display-lg font-black text-primary-fixed">CampusRide</h1>
+<div class="flex items-center mt-6 p-3 bg-surface-variant/10 rounded-xl">
+<div class="w-10 h-10 rounded-full overflow-hidden mr-3">
+<img alt="Admin Avatar" data-alt="A professional headshot of a corporate administrator in his late 40s wearing a crisp navy blazer. The lighting is soft and professional, against a neutral gray background. The overall aesthetic is clean and authoritative, fitting the vibrant yet serious tone of a campus transportation management interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB72PzqkJkihAV2s-JJM33XYYWcx7t37odw063XON-sgxYJvbG5kf4ILXwrtpy-hvNNfbnCFvn_kkObhr2M6ksoAUG_vekl-KGB69_CFa3J2R1XnuIfBig_-SlGlk_JeBPG_k-Dwa_WD7pBhD9tnos3fS092AAzgKpTtQyPxLpfFCpKmfLWpQhWHwzTWM6vtgUArbcj_osIVbVdiEeByuDWnY_NZL2YVtUhbHgJlxmWCsWFkrrk_AL2JjIMAA-n3Pka_VtBqno2UYc"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary-fixed">CampusRide Admin</p>
+<p class="text-[11px] text-secondary-fixed-dim">Global Controller</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center px-4 py-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center px-4 py-3 bg-primary text-on-primary rounded-lg shadow-md" href="#">
+<span class="material-symbols-outlined mr-3">directions_bus</span>
+<span class="font-label-md text-label-md">Fleet Management</span>
+</a>
+<a class="flex items-center px-4 py-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">group</span>
+<span class="font-label-md text-label-md">Drivers</span>
+</a>
+<a class="flex items-center px-4 py-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center px-4 py-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<a class="flex items-center px-4 py-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 min-h-screen pb-24 lg:pb-0">
+<!-- TopAppBar (Simulated Header) -->
+<header class="fixed top-0 lg:left-64 right-0 z-40 flex items-center justify-between px-page-margin py-stack-sm bg-surface/80 backdrop-blur-md">
+<div class="flex items-center space-x-4">
+<button class="lg:hidden p-2 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+<h2 class="font-display-md text-display-md font-bold text-primary">Audit: RID-94821-XP</h2>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<span class="px-3 py-1 bg-primary text-on-primary text-[11px] font-bold rounded-full uppercase tracking-wider">Completed</span>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-sm">more_vert</span>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="pt-20 px-page-margin pb-stack-lg max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Map & Route Details -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Map Preview Card -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/30">
+<div class="h-64 lg:h-96 relative w-full bg-surface-container">
+<img alt="Map route detail" class="w-full h-full object-cover grayscale-[0.2]" data-location="Accra" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJSB9z9RVoA7-vceBLHpS-1S_MBmSOHjUay7koOq4mubT_ig6FbthqQ4SQrdtgk1OBXaeWX_41bRrcAerIfDzY2Sfzi91ledVDZzKrhNZaJ9aAYlhthhuTnWkFcSG_YTSH-DdocLNvC9yGvdpihTeKK6wxxOoWxGIOJx8SAo-g17bTgDZNPOXD518f3nb7dLkP78yaO1xmpUh7JfHOwL-xUxETSvzpO-OmyV-hcun6-GT-tFjcJ-W9zVaOoLX15ITJLX9fUDEWk98"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface/50 to-transparent pointer-events-none"></div>
+<!-- Floating Route Overlay -->
+<div class="absolute bottom-4 left-4 right-4 bg-surface/90 backdrop-blur shadow-xl rounded-xl p-4 flex justify-between items-center">
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-tight">Distance</p>
+<p class="font-title-sm text-title-sm">4.2 km</p>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-tight">Duration</p>
+<p class="font-title-sm text-title-sm">12 mins</p>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-tight">Avg. Speed</p>
+<p class="font-title-sm text-title-sm">21 km/h</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Rider & Operator Bento Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Rider Info -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/20 shadow-sm flex items-start space-x-4">
+<div class="w-14 h-14 rounded-xl bg-secondary-container/50 flex items-center justify-center overflow-hidden">
+<img alt="Rider Portrait" data-alt="A candid, high-resolution portrait of a young African university student smiling softly. She is wearing a mustard-colored casual shirt. The background is slightly blurred campus greenery under warm afternoon sunlight. The image is clean and vibrant, maintaining the light-mode corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV6li7kVhgXbkufEFrB8w9r96O6OImYp3-bv50GbK12kHNAikCBe4E0aveiAOjn079vBmVshJzGg8Y08NaY-FOVs1nEj_LsF4yNiKUSnCeZN-xx1tiNgLy2aC4uTQxpN8axt22SLS44pWhIlg_xH9DPJfhgsyIcOpOWY_qpJ8cx8nK0ai2xMfWSwQ4R8bKvUg1fTVHumKRKlDaHiwItZZwVcWs6cRwfoVS9jRNj_C0EXQ97pC0jFdcb-Sv8GMe83LpN8P55TZ-ALo"/>
+</div>
+<div class="flex-1">
+<p class="text-[10px] text-primary font-bold uppercase tracking-widest mb-1">Rider Details</p>
+<h4 class="font-title-sm text-title-sm">Amara Boateng</h4>
+<p class="text-sm text-on-surface-variant">ID: UG-9921-STUDENT</p>
+<div class="mt-2 flex items-center space-x-2">
+<span class="material-symbols-outlined text-sm text-primary">star</span>
+<span class="text-xs font-bold">4.92</span>
+</div>
+</div>
+</div>
+<!-- Driver Info -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/20 shadow-sm flex items-start space-x-4">
+<div class="w-14 h-14 rounded-xl bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img alt="Driver Portrait" data-alt="A professional portrait of a male driver in his 30s wearing a clean white polo shirt. He has a friendly and reliable expression. The lighting is bright and even, against a soft white background. The image evokes trust and safety in a premium campus transportation service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxF3TvftUS2D-4fbZG7YiWIZllruj6Ar8EeYHwa94ePQkugV_Rf1ap6IY4pg5F8RPOOU0Ln_igJ_YQVE7wdQsvb9erkJqjFT-rtslEcq7gdwmmh5sT2K9nFdgWIIGQZi4-t59cFav1hFcv4m5TnIVoIR_zdVW5ObnghsI6FHdF9veH_50ft0FHckN3JpHohm5oV5lhbhY225mcnNFO-qz6L1JXEi-UE_KYGFEicJRes5sk53knCJFY9u53fIdBTkwMrvah4wa5SCg"/>
+</div>
+<div class="flex-1">
+<p class="text-[10px] text-primary font-bold uppercase tracking-widest mb-1">Operator Details</p>
+<h4 class="font-title-sm text-title-sm">Kofi Mensah</h4>
+<p class="text-sm text-on-surface-variant">Vehicle: Toyota Vitz (GW-812-21)</p>
+<div class="mt-2 flex items-center space-x-2">
+<span class="material-symbols-outlined text-sm text-primary">verified_user</span>
+<span class="text-xs font-bold text-primary">Verified Partner</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Payment Details (Auditable) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm overflow-hidden">
+<div class="px-6 py-4 bg-surface-container-low border-b border-outline-variant/10 flex justify-between items-center">
+<h3 class="font-title-sm text-title-sm">Financial Verification</h3>
+<span class="text-[11px] font-black text-on-secondary-fixed-variant bg-secondary-fixed px-2 py-0.5 rounded">MOOLRE SETTLED</span>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="space-y-1">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Transaction ID</p>
+<p class="text-sm font-mono text-on-surface">TX-9102-MOL-X</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Network</p>
+<div class="flex items-center space-x-1">
+<div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+<p class="text-sm">MTN Mobile Money</p>
+</div>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Gross Fare</p>
+<p class="text-sm font-bold">GHS 24.50</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Service Fee</p>
+<p class="text-sm text-tertiary">GHS 2.45</p>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant/10 flex justify-between items-center">
+<div class="flex items-center space-x-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">receipt_long</span>
+<span class="text-xs">Invoice generated 22/10/2023 14:42</span>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline">View Raw Log</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Audit Timeline -->
+<div class="lg:col-span-4">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm p-6 h-full">
+<h3 class="font-display-md text-display-md font-bold text-primary mb-8">Audit Timeline</h3>
+<div class="space-y-0">
+<!-- Step 1: Requested -->
+<div class="relative pb-8 audit-line">
+<div class="flex items-start">
+<div class="z-10 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white ring-4 ring-primary/20">
+<span class="material-symbols-outlined text-xs">done</span>
+</div>
+<div class="ml-4">
+<h4 class="font-label-md text-label-md">Ride Requested</h4>
+<p class="text-xs text-on-surface-variant mt-0.5">Oct 22, 14:15:02</p>
+<div class="mt-2 p-2 bg-surface-container rounded-lg text-[11px]">
+<span class="text-on-surface-variant font-bold">Client:</span> iOS v4.2 (App)
+                                        </div>
+</div>
+</div>
+</div>
+<!-- Step 2: Accepted -->
+<div class="relative pb-8 audit-line">
+<div class="flex items-start">
+<div class="z-10 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white ring-4 ring-primary/20">
+<span class="material-symbols-outlined text-xs">done</span>
+</div>
+<div class="ml-4">
+<h4 class="font-label-md text-label-md">Operator Accepted</h4>
+<p class="text-xs text-on-surface-variant mt-0.5">Oct 22, 14:16:11</p>
+<p class="text-[11px] mt-1 text-primary italic">Acceptance latency: 69s</p>
+</div>
+</div>
+</div>
+<!-- Step 3: Paid -->
+<div class="relative pb-8 audit-line">
+<div class="flex items-start">
+<div class="z-10 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white ring-4 ring-primary/20">
+<span class="material-symbols-outlined text-xs">done</span>
+</div>
+<div class="ml-4">
+<h4 class="font-label-md text-label-md">Payment Authorized</h4>
+<p class="text-xs text-on-surface-variant mt-0.5">Oct 22, 14:16:35</p>
+<div class="mt-2 flex items-center space-x-1 text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+<span class="text-[11px] font-bold">Moolre Callback Verified</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 4: Arrived -->
+<div class="relative pb-8 audit-line">
+<div class="flex items-start">
+<div class="z-10 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white ring-4 ring-primary/20">
+<span class="material-symbols-outlined text-xs">done</span>
+</div>
+<div class="ml-4">
+<h4 class="font-label-md text-label-md">Operator Arrived</h4>
+<p class="text-xs text-on-surface-variant mt-0.5">Oct 22, 14:21:40</p>
+</div>
+</div>
+</div>
+<!-- Step 5: Completed -->
+<div class="relative pb-4">
+<div class="flex items-start">
+<div class="z-10 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white ring-4 ring-primary/20">
+<span class="material-symbols-outlined text-xs">flag</span>
+</div>
+<div class="ml-4">
+<h4 class="font-label-md text-label-md">Ride Completed</h4>
+<p class="text-xs text-on-surface-variant mt-0.5">Oct 22, 14:38:22</p>
+<div class="mt-3 p-3 bg-secondary-container/30 rounded-xl">
+<div class="flex space-x-1 mb-1">
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-[11px] text-on-secondary-container italic">"Safe ride, very professional driver."</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-primary text-on-primary font-label-md text-label-md rounded-xl hover:opacity-90 active:scale-95 transition-all">
+                            Download Audit PDF
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface shadow-[0_-4px_12px_rgba(0,0,0,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-label-sm text-label-sm">Ride</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-sm text-label-sm">Activity</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">Wallet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for the "View Raw Log" toggle or generic interactive feel
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.add('scale-95');
+                setTimeout(() => btn.classList.remove('scale-95'), 100);
+            });
+        });
+
+        // Simple Fade-in for Content
+        window.addEventListener('load', () => {
+            document.querySelector('main').classList.add('opacity-100');
+        });
+    </script>
+</body></html>

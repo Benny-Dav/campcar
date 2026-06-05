@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusRide - Request Ride</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-container-highest": "#dce2f3",
+                "inverse-surface": "#2a313d",
+                "secondary-fixed-dim": "#c0c6db",
+                "tertiary": "#a42f46",
+                "outline-variant": "#e5bdbe",
+                "tertiary-container": "#c5485d",
+                "background": "#f9f9ff",
+                "on-secondary-fixed-variant": "#404758",
+                "tertiary-fixed-dim": "#ffb2b9",
+                "on-primary-container": "#fffaf9",
+                "outline": "#906f70",
+                "surface-container-high": "#e2e8f8",
+                "inverse-on-surface": "#ebf1ff",
+                "on-primary": "#ffffff",
+                "error-container": "#ffdad6",
+                "on-secondary-container": "#5c6274",
+                "secondary-fixed": "#dce2f7",
+                "primary-fixed-dim": "#ffb3b6",
+                "secondary-container": "#d9dff5",
+                "surface-variant": "#dce2f3",
+                "on-surface-variant": "#5c3f40",
+                "on-tertiary-fixed-variant": "#891933",
+                "on-tertiary-fixed": "#400010",
+                "tertiary-fixed": "#ffdadc",
+                "on-tertiary-container": "#fffaf9",
+                "surface-container-lowest": "#ffffff",
+                "inverse-primary": "#ffb3b6",
+                "surface-tint": "#be0037",
+                "on-secondary-fixed": "#141b2b",
+                "on-primary-fixed-variant": "#920028",
+                "surface-bright": "#f9f9ff",
+                "primary-container": "#e11d48",
+                "on-surface": "#151c27",
+                "on-error": "#ffffff",
+                "primary": "#b80035",
+                "surface-container-low": "#f0f3ff",
+                "secondary": "#575e70",
+                "primary-fixed": "#ffdada",
+                "surface": "#f9f9ff",
+                "surface-container": "#e7eefe",
+                "on-background": "#151c27",
+                "on-tertiary": "#ffffff",
+                "on-error-container": "#93000a",
+                "surface-dim": "#d3daea",
+                "on-primary-fixed": "#40000c",
+                "on-secondary": "#ffffff",
+                "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "sheet-padding": "20px",
+                "stack-md": "16px",
+                "stack-lg": "24px",
+                "page-margin": "16px",
+                "gutter": "12px",
+                "stack-sm": "8px"
+            },
+            "fontFamily": {
+                "display-md": ["Inter"],
+                "label-md": ["Inter"],
+                "title-sm": ["Inter"],
+                "body-md": ["Inter"],
+                "label-sm": ["Inter"],
+                "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                "display-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                "label-md": ["15px", { "lineHeight": "20px", "fontWeight": "700" }],
+                "title-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                "display-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .map-bg {
+            background-size: cover;
+            background-position: center;
+            filter: saturate(0.8) contrast(0.9);
+        }
+        .bottom-sheet {
+            transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+            box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .glass-top-bar {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.85);
+        }
+        .pulse-marker {
+            animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); }
+            80%, 100% { opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen w-full relative">
+<!-- MAP BACKGROUND LAYER -->
+<div class="absolute inset-0 z-0 map-bg" data-alt="A detailed, bird's-eye view of a sprawling university campus with light gray roads and lush green areas. The lighting is soft and golden, suggesting a late afternoon on a bright day. The map feel is clean and modern, optimized for a transportation app interface. Small pink pulses appear periodically to indicate active ride hubs." data-location="University of Ghana Legon Campus" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBeftEt5HTouhLcFovjQEV1gurLOXJm3IjZT9l7c2krqEcBQnFFAC00BftCsCmaixZxnYEX29KgkAKkJ8F4FLr0NYhdUBP1V7OweLcMFNT_zMXEotmhNRPJbVY2wXg_9Tnl-HBt_348mGOKdPkRgHRCtsibvpjAOkMwkv9pqJmtzuPG_j6vq6U7h0yKd-ryckWerd7i0uHXg5dNakuUs0oidNgluAM9tHQ5ixPPYBV0A-0nCyd2NZyBfWKePQGfIUdnQdJ9IdOoB0w')">
+<!-- Pickup Pulse Indicator -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center pulse-marker"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full border-2 border-white shadow-lg"></div>
+</div>
+</div>
+<!-- FLOATING TOP BAR (TopAppBar) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-page-margin py-stack-sm glass-top-bar mt-4 mx-4 rounded-xl w-[calc(100%-32px)] shadow-md">
+<div class="flex items-center gap-stack-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border-2 border-white">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A close-up headshot of a young male university student smiling, with a friendly and approachable expression. The lighting is natural and bright, matching the clean and professional modern UI style. He is wearing a simple casual sweater, and the background is a soft-focus library setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBuniPyl1IvOWWVz0wLhIBY5LC1Vt80v3vxNdsNSaC1aw7w31JXggDg3jhE5DKu5SxhYT6tEd34PFfSIOC_DtuvHPdG6xVhBZXUswuWvXBxKtiPGxq8YA3jKfTrHxzY-KbZr8uymcTzIW6SY0tKqGO3I4u0Y_rnCaIMoQzlv-2OIpBFkIs70Q5PlgTpVAh_mSyTBC34RC72iJd0luc13pNd9RbpF63Bk0E4wJ2YKGfBzQjSFHDJHIWrF7q3DqGjED2unJ7qqlWTrU"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Current Location</span>
+<span class="font-title-sm text-title-sm text-primary flex items-center">
+                    Legon Campus
+                    <span class="material-symbols-outlined text-[16px] ml-1">expand_more</span>
+</span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-on-surface hover:opacity-80 transition-opacity active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- FLOATING INTERACTION LAYER -->
+<div class="absolute inset-0 pointer-events-none flex flex-col pt-24 px-page-margin">
+<!-- Search Card -->
+<div class="pointer-events-auto bg-white rounded-xl shadow-lg p-stack-md w-full flex flex-col gap-stack-md transition-all">
+<div class="flex items-center gap-gutter bg-surface-container-low rounded-lg px-stack-md py-3 border border-outline-variant/30 focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-title-sm text-on-surface placeholder-on-surface-variant/60" placeholder="Where to?" type="text"/>
+</div>
+<!-- Quick Chips -->
+<div class="flex flex-wrap gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant/50 bg-white text-on-surface hover:bg-surface-container transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="school">school</span>
+<span class="font-label-sm text-label-sm">Balme Library</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant/50 bg-white text-on-surface hover:bg-surface-container transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="apartment">apartment</span>
+<span class="font-label-sm text-label-sm">Jean Nelson Hall</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant/50 bg-white text-on-surface hover:bg-surface-container transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="storefront">storefront</span>
+<span class="font-label-sm text-label-sm">Night Market</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant/50 bg-white text-on-surface hover:bg-surface-container transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="business">business</span>
+<span class="font-label-sm text-label-sm">Business School</span>
+</button>
+</div>
+</div>
+</div>
+<!-- BOTTOM SHEET (collapsed state) -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-surface rounded-t-[20px] bottom-sheet pt-3 pb-8 px-page-margin" id="bottomSheet">
+<!-- Grabber -->
+<div class="w-10 h-1 bg-outline-variant/40 rounded-full mx-auto mb-6"></div>
+<div class="flex flex-col gap-stack-lg">
+<!-- Fare Estimate Area -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 bg-secondary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-2xl" data-icon="directions_car">directions_car</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface">Economy Ride</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Arrival in 4 mins</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-display-md text-display-md text-on-surface">GH₵ 12.50</span>
+<div class="flex items-center justify-end gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-sm text-label-sm">Fastest</span>
+</div>
+</div>
+</div>
+<!-- Payment Row -->
+<button class="flex items-center justify-between w-full p-stack-md bg-surface-container-low rounded-xl border border-outline-variant/20 hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#2E3192] flex items-center justify-center overflow-hidden">
+<!-- Placeholder for Mobile Money Branding -->
+<span class="text-[10px] text-white font-black tracking-tighter">MOMO</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Mobile Money</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- CTA -->
+<button class="w-full h-[56px] bg-primary-container text-on-primary font-label-md text-label-md rounded-xl shadow-lg hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                Request ride
+                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- BOTTOM NAV BAR (Contextual Filter applied - Hidden when active on ride request usually, but kept for main destinations as per JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-40 flex justify-around items-center px-4 pb-4 pt-2 bg-surface dark:bg-surface-container-lowest shadow-[0_-4px_12px_rgba(0,0,0,0.05)] rounded-t-xl md:hidden">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+<span class="font-label-sm text-label-sm">Ride</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant hover:bg-surface-container-high transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm">Activity</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant hover:bg-surface-container-high transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">Wallet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant hover:bg-surface-container-high transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<!-- Side Nav for Desktop (Hidden on Mobile) -->
+<aside class="hidden lg:flex fixed top-0 left-0 w-64 h-full z-[60] flex-col py-stack-lg bg-inverse-surface shadow-2xl">
+<div class="px-6 mb-10">
+<h1 class="font-display-lg text-display-lg font-black text-primary-fixed">CampusRide</h1>
+</div>
+<div class="flex-1 space-y-2">
+<a class="flex items-center gap-4 px-6 py-3 bg-primary text-on-primary rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span class="font-label-md text-label-md">Ride</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md text-label-md">Activity</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Wallet</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-secondary-fixed-dim hover:bg-surface-variant/10 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+<div class="px-6 py-stack-lg border-t border-white/10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="flex flex-col">
+<span class="text-white font-label-md text-label-md">Kwame Mensah</span>
+<span class="text-secondary-fixed-dim text-xs">Student Rider</span>
+</div>
+</div>
+</aside>
+<script>
+        // Simple Interaction for Bottom Sheet
+        const bottomSheet = document.getElementById('bottomSheet');
+        let startY = 0;
+        let isDragging = false;
+
+        bottomSheet.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+            isDragging = true;
+        });
+
+        bottomSheet.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const currentY = e.touches[0].clientY;
+            const diff = currentY - startY;
+            
+            // Only allow dragging down slightly for bounce effect
+            if (diff > 0) {
+                bottomSheet.style.transform = `translateY(${diff}px)`;
+            }
+        });
+
+        bottomSheet.addEventListener('touchend', () => {
+            isDragging = false;
+            bottomSheet.style.transform = 'translateY(0)';
+        });
+
+        // Add small hover effects and button states
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.add('scale-95');
+                setTimeout(() => btn.classList.remove('scale-95'), 150);
+            });
+        });
+    </script>
+</body></html>

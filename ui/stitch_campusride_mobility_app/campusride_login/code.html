@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusRide | Secure Authentication</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#dce2f3",
+                    "inverse-surface": "#2a313d",
+                    "secondary-fixed-dim": "#c0c6db",
+                    "tertiary": "#a42f46",
+                    "outline-variant": "#e5bdbe",
+                    "tertiary-container": "#c5485d",
+                    "background": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#404758",
+                    "tertiary-fixed-dim": "#ffb2b9",
+                    "on-primary-container": "#fffaf9",
+                    "outline": "#906f70",
+                    "surface-container-high": "#e2e8f8",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#5c6274",
+                    "secondary-fixed": "#dce2f7",
+                    "primary-fixed-dim": "#ffb3b6",
+                    "secondary-container": "#d9dff5",
+                    "surface-variant": "#dce2f3",
+                    "on-surface-variant": "#5c3f40",
+                    "on-tertiary-fixed-variant": "#891933",
+                    "on-tertiary-fixed": "#400010",
+                    "tertiary-fixed": "#ffdadc",
+                    "on-tertiary-container": "#fffaf9",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#ffb3b6",
+                    "surface-tint": "#be0037",
+                    "on-secondary-fixed": "#141b2b",
+                    "on-primary-fixed-variant": "#920028",
+                    "surface-bright": "#f9f9ff",
+                    "primary-container": "#e11d48",
+                    "on-surface": "#151c27",
+                    "on-error": "#ffffff",
+                    "primary": "#b80035",
+                    "surface-container-low": "#f0f3ff",
+                    "secondary": "#575e70",
+                    "primary-fixed": "#ffdada",
+                    "surface": "#f9f9ff",
+                    "surface-container": "#e7eefe",
+                    "on-background": "#151c27",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d3daea",
+                    "on-primary-fixed": "#40000c",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sheet-padding": "20px",
+                    "stack-md": "16px",
+                    "stack-lg": "24px",
+                    "page-margin": "16px",
+                    "gutter": "12px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "display-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["15px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "display-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .floating-blob {
+            position: fixed;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.15;
+            border-radius: 50%;
+        }
+        
+        .blob-1 { top: -10%; right: -10%; width: 400px; height: 400px; background: #e11d48; animation: move-1 20s infinite alternate; }
+        .blob-2 { bottom: -10%; left: -10%; width: 350px; height: 350px; background: #575e70; animation: move-2 25s infinite alternate; }
+
+        @keyframes move-1 {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(-100px, 100px) scale(1.2); }
+        }
+        @keyframes move-2 {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, -100px) scale(1.1); }
+        }
+
+        .auth-card {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-hidden">
+<!-- Atmospheric Background Elements -->
+<div class="floating-blob blob-1"></div>
+<div class="floating-blob blob-2"></div>
+<main class="flex-1 flex flex-col items-center justify-center p-page-margin relative z-10">
+<!-- App Identity -->
+<div class="w-full max-w-sm mb-stack-lg flex flex-col items-center animate-in fade-in slide-in-from-bottom-4 duration-700">
+<img alt="CampusRide Logo" class="w-16 h-16 mb-4 object-contain" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAQAElEQVR4AexdCZgU1bU+p3o2FhVEGJjpnoYnxiVCNJ8+NUYfijCDCRr3XfOZxJeYaET06afELdH49IlRY4zRZ6KoqPiUgMg0i+KHCC4xistzQZ2hewaGQQZk65me7ptzixmY6Vm6uruqbt3qU1/frlu37j3Lf+uvu1VXG8AbI8AI9IkAE6RPaPgEIwDABOGrgBHoBwEmSD/g8ClGgAnC1wAj0A8CDhKkH618ihHQBAEmiCYVxWaqQYAJogZ31qoJAkwQTSqKzVSDABNEDe6sVRME9CSIJuCymfojwATRvw7ZAwcRYII4CC6L1h8BJoj+dcgeOIgAE8RBcFm0/ggwQdLqkA8Zga4IMEG6osFxRiANASZIGiB8yAh0RYAJ0hUNjjMCaQgwQdIA4UNGoCsCTJCuaDgYj1VOOqwuOPmCulD17fWhmnl1wZqV9cGa1RRfUx+qbqwL1WyhuJBhV7y6keJrKN/7FFZS/O9U9nd1werzY5XV33HQVBbdBQEmSBcw7Io2VpxUVV85+TK68J+pD1Z/The3SBqBfyIaTyLgDaRnKiIcDQjjKL4/AI5CgL2hY9sVx1F0uD/lG0/haIqfgoA3IuJTSQPfkzKJOJ8SYZ6m8NNY5ZQg5eGPzQgwQWwAtHm/Y/daG6o5ly7YR+nCXZMIFNWDYTwMgOcA4lhwaEOEbyHieRQeSRoiSmT8jFqlh4mcZ64vnzzIIbUFJZYJkmN1C5hQRBfiD6mVeHb7gMEbBMBsRPgJiaMWgb5VfBAPAITLiJxzWouNDUSWJ4m41WSbocIcP+hk4LKsRdn/J1I8tDZUtoEuxPkAeDZ1fcrAaxvCQCLLBUSO2rWh6hiNa2bWjTrpYK+Z6XV7mCAWayganPIf1H2KyP4/AP4cAIZS8MgnkxkoxzjTMBD4iMg9d21o0hGZSvD5XQgwQXbh0Od3XWX1D6hvvyKFYhllmkxB3w8iAuCpAgJvU/drCbWGJwBv/SLABOkDnvqKScfS7NB7aOBLgPi9PrLpm4wwkVrDV6hVfD0arBmvryPOWs4EScM3VjlxGF00fwPDWI6IhbDecGwK4F1qUe7/et8pu6ea02Ap2EMmSEfVCwCkGZ/Lk0bx5wBwCbUa1B2hWCF8EAKAcMXWQYLWVSZfALztRoAJQlCYC3vB6pVEkgfpUKPBN1lr44fuCCORFjNpIL9o3cgpw03RBf5V8ASpr5g8tS0QWE3dqaMK/Fro4j5Oai0Wq+sqa47pkliQ0YIliIAJRXWh6nsgYMxDwH0Ksvb7cRoBqDWB5TQ2ub6fbL4/Zfjew14cjAZPrKwPli1HwKt7Oc1JnQigOTb5Pc3mLfxqyIQhUIBbwRGkfuSUQ5JY8g7KhwULsMJzcRkRa3Bw2Sp5Y8mlvM5lCooga0OTjxdFYhVS90HnSlNhOyIcKG8stLj4Hbv06yCnYAhC3YTzU4BLqKL30qFivGijvLEkEd+or6yZ6EX7nLCpIAhCg/HpiPgUAhY7AWJByZQPQRqwhNaMzi0Ev31PELrbXULE+J9CqEw3fRQCzEfp3dSpQpevCSIfNASEx1QA63udCIEUiLnUkhwJPt58SxBzkcvAF4ggvvVR9XVJLXMZkWRRrHLit1TbkqbftkNfXjw0W3UoGFCLACW2IcWCekUAAYcksXhp04iJ5b1m0DzRdwSJBo8ZkAJjPnZ5CYLmdeR98xGC8ZKi5wRQew3+2nxHkCTu8xiRY7S/qkkDbxCPrw9Vz9DA0qxM9BVB6iurLyZyFMT0Y1a17FJmFHhLNFj97y6pc0WNbwjSOOrkMCA+5ApqrKR3BBCMFMDzG4ZPGAw+2XoSRFPHEkVJOWM1UFPz/WM2YmhHWdkjfnHIFwSpD9ZcCYDfBd48gYDs5tZVTj7RE8bkaYT2BKE5+GE0e/K7PHHg4jYjgIbxiPzNjc1iXRenPUFoDv4PiMAPILp+6WRU+G9rg2XXZMzl8QxaE8RcLUe40OMYdzMvECyHwedWw5AZP4Vh914DI574LYxc8ABUrnwcQp/NNYOMj3zpfvOczCPzyjKBkft1k6XBwW++Gn7ySA3s7NNEVwnSpxU5nqCW4+Eci7parPjAMAy58SdQsfwxqHzjb7DvXVfB3pedAYPOmAhlE46AknFjIVA5ArCs1AwyXjL+APOczCPzyjKVb82Cilf+YsqSMl11IhdlCAOxLHVvLkW9UkZbgtQFq88AhHFeATLdDmP4UNj7P8+EUZE/wajFfzbjRWH5jwbpObM7LhobMmVJmVK2JI/UlZ0U93KjEOdEg5MOcE+jvZq0JQi1HrfaC4VN0kqLYfCFJ8PIF+7Zdac/eIxNgnuKKSbZsvsldQ0+fwpAUaBnJtUpiJhCQ9sVdkM1frnorwvWnAyA3waPbcWH7g/ls++Efe+4AuxoLay6J3Xte+eVUP7cXVB0QJXVYu7lE3C+uZDrnkbbNGlJEARxo20I2CRor0tPhVFz74XSIw6xSWL2YqTuioV/hL1+fEr2hZ0sgVjUVpS8zkkVTsnWjiBrQ5OPh54vk3YKn4xyjX0Gw/DHb4Oht/wcoMQDv+glG4be9gvY76EbAAcNyGi/WxkQ8BeNFRO0m4bTjiApgXQlulWt/esxhu0DI+bcBQNO8N6P6gb+4Dgop3GQtLF/L9w7mzBKL3VPmz2atCJIY8XUgYBwmj2u5yclMGo/KH9xJpQc5NwgPD8LqUGjQbwkSaDCI6/ZRbwkX5/cLq8VQdqMxHnUVJe5DVK6Phw80OxWFY+uAK9vxWMqYfhfbwUsLfGCqYfUVUw53AuGWLVBK4IgCvV3IEQY/vAMT7cc6ZVfQi3JsPuuBSDbQfGGgdTFik3ISr02BFk3smY0AB4Hrm/dFQ657sdQdpxWN0HTgYEnfx+k7eaBwi9BU74CQJvrThtD24rEOQrr1VRdduKRsPflZ5txHb+k7QMmHa3UdEQcsbayRpv/RtSGIIAwUWXNyoHufvdfp9IEW3QPmzkdAsERtsjKVYgwhDa/FdGCIALOCgjA43OtEDvKDZl+MRh7D7JDlFIZct1myLSLlNoAApkgdtZANLTlWAQotVNmNrJKjxkPg846KZsins4rfZFPC6syEkEcsb58shZ3Gz1aEGEoveMMmebQT05UXaGkd+iMn9G3og9iUaIYlPYIrHquBUEA1fVZS48eD6VHj7OKpzb5pE/SN1UGC1B707PqtxYEofHHUVYdsjvfkKv913p0YqTStxSA957P6QSmy97zBKkrnzyGxh9KloEDoXIoOerQLnD5Kyp9U/asFoqDdEDT8wSBYuNgVUAOPnMS0Ly9KvWO65W+DfqRmiUJBCzXYaDufYKgUEaQMpq9cvwqdUiBVbEDq79nNavt+eJFxnjbhdos0PsEEaiGIKXFUHLYgTbD7T1xpo/kqwrLDMP73SzPEwQRlFylpYcfDFhWouK6cVWn9FH66qrSDmVCoOf/eMfzBBEghnXg6equ9LtajCFtwUSZrwj5v+bFFgT6FuJ5gpDpZRRc/xTvH3JdpyqFCn3dV5XPVvV6niAIoIYgY4NWMdQ+XxFNZ2fhhJ1Zh9opzAlZnieIAFDy5oHAcM/f3Gy7HoqC5bbJyk6QYIJkB1ivuZW0IKhoZqdXBBxOVOgrEyTfukWaS8pXRi7ljb198ydJGd1X5Sv1DjzfTGvQxRKJjDXMGXRFIOB1wz1PEAJwBwXXP6lvtrmuU5XCZHOLEtXUO0gDWYkZ/Sr1PEEQYHu/Hjh0UtVF45A7/YpNNm/q97xjJ4Waus3GH88TBBSBmFR0V82m8uzKm/pGyT2IqpYJkncd0kBOSRcruWlL3rbrIqB93UYlpiIK7mLljzx+nb+M7CW0rf48+0Kalmhb/Zkiy9XUbTbOer+LhaI+G4fsyhtfudouUZ6X0/ruJ2psFFAHbm056vE+QQC/zNG3vIol/v8rSMVb85KhQ2ERbwPpqxpbxRdq9FrX6n2CCKGEICAEJN5T1fWwXoH55mx771OQvuYrJ6fyquo2C2M1IAh+lYU/tmbdEXnDVnleFKbSRyEC3ILke1FgIKCog0wLMC++CiLRnq8Lni2f2hGH7S+8osy+smTS802051uQ8NoFLdQFWKOiFlM01btz4QoVql3RuXPB65Bq+cYVXT2UCPhgZNMiNQswPYzpO8EKQfou7doZXOWaqjRFW598OS3FP4fb5ixW6IxQVqfZOK0FQQSIN7Nxys68ratWQ/va9XaK9ISs9lgTSN9UGUOLhEwQu8A3EJURRPqw6fr75c5X4etr71Xqj0gEmCB21UBVtPZtmnXdape8bOXEX/8n7Jj3WrbFPJtf+tK64n1l9lFdNofXL/xYmQFZKNaiiyX9oSZZ6WCg5Y7/hdQ2JY+FSfdtC9KHltsftU1eLoIQxNxcyqkoo5gg1l1GQKWgJhuboeXmP1s32KM5pQ9JRQ8ndkIiFNdlpx1W9toQZMDOrQtAQNKKU07l2U6zPts0ntWStksfnMLHklwBO8OxZpXTZ5bM7MykDUGGb1whxyBLOg1Xtd90wwPQ+tZHqtTnrFfaLG3PWYBdBVHMQ/iHNj+j1oYgZv0I8ZS5V/zV/LPbIPFVg2IrrKtP1DWCtNl6CQdzJr1Rh1Y91IogVQ3RZ2lNRPkvmeTqc/MlN4EOP6qSNjZfNEPdijns2QTA+qrGRS/tSfF+TCuCIHzcZgiYZQlWhzO10115w7nXQ3LjZoc15S5e2iZtbK9fl7sQG0uiEH9BoJGkjTKdFqUVQUwwUDxs7j3wlfikDppOnw7tDRs8YE13E6RN0jZpY/czio6EEGVt7X9SpD1ntdoRpCq66EPCemXOHttcULYkTWdcA8mYd0jS/kUMpE3SNpvdzV0c4kvlG5Y25S5ATUntCGLCJOB2c++RL7lGsv7sayGxJqrcogSRY/1Z14K0SbkxXQ1oT93a9VCXuJYEGd0QoTUR8ZaXQJYtSNM51ykliSRHE5Ej5bFxkRDwYnjdon94qb6s2qIlQaRziHCN3KsIfelMNbeAKpJ4lRw0JE8VicT1fWHm9XRtCVIVjSynsUit1wA2SUJjkvjb7i0mtr7zMTSddjV4reUw6wbhiWDDUs//ctC0tZcvbQkifSlO4VV0h1L6+Im0Iz3IdRI5vbrt/5xf+N/+4itmq5XaLB80SLdE8bEQ28pa9W09JHpaE6SysfZTBLhXOuK5kGiHTdPugc2/f4xm/mmJzG4DqWO/+b//Cl//+m4A0mW3eDvkocCbdJy56uq71gSRjiBsuYmuQG+shEmD0sI3D82B5svvANHalnYm90MpS8r85sHnchfieEnxYaih9j7H1TisQHuChGIrd0JKXOkwTnmJ37ngddhw4Qyw8JLojHqkDClLysyYWWEG0Q6XUOueUmiCLaq1J4hEIdyw6Hnaz6fg2U/rmx+YA+n2dc052yjLysG4lJWzEBcKohB/HL0u8q4LqhxX4QuCSJRSW+MXU0/f029XSHy+DYnqQAAACMRJREFUFpqm/hraPsz+fWmJj780y0oZ0l/vBvFRKLbxau/al51lviHImM3LNhsgzgaa+80OAndzJzfQWsnp00HOPlnVvH3+a7D+1Gkgy1otoyKfABE3BPxIp997QIbNNwSRfsq1EZo58dRjKNKu9CDirebs05a7n6D5BWr30jN0HtNM1ZZ7ZsHXv7wT5MC8M9mzewFXhGIRJS/5cwoTXxFEglTVUPsbELBUxr0etjwwG5ovvQV6W8OQafLclvuetskNh8UIMWt0LPKow1pcF2+4rtEFhQPjW0+jrpYW/4Czc+lbsK7ml9D2yZ53dMu4TJPnXIArbxXU0L1WFWu9NG9BHhTgS4LI368XJwOTqCXZ6EHMe5gkn7xtmnoVbJMvhaAg4zKtR0YvJgjx+aD41qkIy3z5lm9fEkReRxXrXq6HZKpGALTKY68HOcbYNH0myCDjXre3w74WeSOSN6SOY9/tfEsQWVPyEWty8FQiiX3L2FIwB4lASyAlTjBvRPLIp4GuH5961uFWVbQ2Qk6ewiTpAMSeXQsk8PvBhsj7pjgff9G142PvOlxjknQAYc/OJIcu79bN1+WCIIgESZKEBu00uwX6v2BXOqQgUCu8nhYCJxQKOSTEBUMQ6ezoWO3LAZE4nOLZP+tBhQr5Q1O5q0qS8XGhWO3qQsKhoAgiKzbYsPSzgTu3Hk6tSUQec7CAgIAHwrH4cRWNy7SYNrfgkeUsBUcQiYyclgzHamtoMfE2ecyhDwQE7BBCXEBYXalqnaMPy1xLLkiCdKIbjkVuRkgeSUTRYtW9026X9isCAg8cHYto8qyLM6gUNEEkpFXRxe+kilrHU5frASIKjUNlagEHATshJabRpMZxwYaFsQJGwnS94AkiURhTtywejtVeaYBxAg1GP5VphRnEEprEOCzcEPkDAt0yChOEbl4zQbrAEYotfC0c2+vb8g4qQCh/i3wX0xyNUrNZR9O3p4ejkUlyEsNRZZoJZ4KkVRjCnKS8g5a1iW/RPfTJtNP+OpTdKSFuHh2tHUPTty/6y7mM3ljKwATpA6aRTYs2ULfroqIkHER32GeILNq/gGC3q4IWSwXcXZyKV4VjEZ7J2w1MzwgTpCcm3VLku7foDnsetOM4OjFH64G8gJ3UdZxJxAiHY7X/VYjrGlSHWX2YIBbhko9XhKO1Z0Nb+1hMid/S+sBai0W9kO0dIsavUtviFaOjkelMDOtVwgSxjpWZM7xh6ZdVDZGbaH0gDEkxiYgym1qV7eZJT32JRiLFTEiIQ4nYRxIxHhyzeZl3/w7LU9jtMYYJsgeLrGPhxsgSIsr5VbGNQxGS1USWBymobFm+oLHS3YEUHlMVjQSJFNPD6yMfZe0YF9iNQG4E2V2cIxIB+ZqbqujiRUSWX1GgliV1ikx3M4iU+GE4WjtWji1ogW8Vr2PYgz4TxB4cu0kJNy6aT90u9/5uSog15p8KdbOCD+xAgAliB4q9yBAIT/SS7EgSCnzGEcEsFJggDl0EAZF81iHRPcUaKfd09dTu6xQmiEPVG4ot+YC6Wc6/ZZC6V1XRRR865EbBi/UcQXxWI7Oc9kcgPu60jkKWzwRxsPYRjaccFG+KNgBnmxH+cgQBwxGpLNREoCq68AtaF3nPPHDkS7wrdTgimoWaCDBBTBic+6L1CMdmmATPXjlXcR2SmSAdQDi1CwjnullFgrtXTtVbp9xCIkinz67uaVU7Rt2sN+1WSjJXStl2y2V53RFggnTHw5EjFGB7NwuBFwcdqaw0oUyQNECcOCxtF0/TmoiwTTY1H6WJlO2ks80+HwligrhQmfLXiaRmOQVbPgLwtQ6ZtshjIX0jwATpGxtbzyCibY+DONFls9VZHwljgthSmZmFJLfGqZsFycw5M+QQkExtj9tGtgzaCv40E8SlS8D8NR+KV21Qt8SUZYMgFpEZASZIZoxsyyFsWNjj7pVt1WFJEBPEEkz2ZBrYSl0j6iLlKk2ASJS1xZ/PtTyXyx4BJkj2mOVcYkTzsm0AojZXAbT2sXCXjFwlcLlsEWCCZItY3vmzXODrog/B/gXHLuI52gsCTJBeQHEyaUBrfK7sKmWtQ8DOZCDOrwfNGrj8CjBB8sMv69JmF0nA/KwLIrw0pm5ZPOtyXCAvBJggecGXW2Gaicp6HUM48DxXbtYXVikmiIL6ThW3zgPqMllVTeTYGo7F51nNz/nsQ4AJYh+WliXJrhKNQ+ZaLUCD878jLGu3mt9qPs6XGQEmSGaMHMlhIFjuZgkh+MldR2ohs1AmSGaMHMkRirYukF2nTMJlnnBDZGGmfHzeGQSYIM7gmlGq7DIhwgsZMwI8R10s//x5jwWHvZSFCaKwNgwLXSdMcfdKYRXxq0dVgh+MRRaR/hYKfX1aqhojr/R10sPpvjGNWxCFVWl2nQTM6csEkYLZZp6+MnC64wgwQRyHuH8FgX66WYbB3av+0XP+LBPEeYz71RBsiLxKayJN6ZlkWlU0Ytvv2NPl87E1BJgg1nByNBcKfK6nAny6ZxqnuI0AE8RtxHvTl+r5XyL9db16E1E4ae56ygRxF+9etYUbF68AIfb8ZRvFQ7HIW71m5kRXEWCCuAp338poxbxLNwsd/9uEvi3hM10RYIJ0RUNh3DD2vCmRu1cKKyJNNRMkDRBVh1XRxe+Y3Swh1tDM1vuq7GC93RFggnTHQ+mRQJgFwN0rULX1opcJ0gsoqpICIvlMQCR4eldVBfSilwnSCyiqkkKxJR8EG5Z+pko/6+2JABOkJyacwgjsRoAJshsKjjACPRFggvTEhFMYgd0I2EWQ3QI5wgj4CQEmiJ9qk32xHQEmiO2QskA/IcAE8VNtsi+2I8AEsR1SFugnBDQgiJ/gZl90Q4AJoluNsb2uIsAEcRVuVqYbAkwQ3WqM7XUVASaIq3CzMt0QKGyC6FZbbK/rCDBBXIecFeqEABNEp9piW11HgAniOuSsUCcEmCA61Rbb6joCTBCHIGex/kDgXwAAAP//uRFqGAAAAAZJREFUAwCD2+DrofRgdgAAAABJRU5ErkJggg=="/>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">CampusRide</h1>
+<p class="font-title-sm text-title-sm text-on-surface-variant mt-2 text-center">Campus rides for verified students.</p>
+</div>
+<!-- Auth Sheet -->
+<div class="auth-card w-full max-w-sm p-sheet-padding rounded-[20px] shadow-2xl animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-150">
+<form class="space-y-stack-md" onsubmit="event.preventDefault();">
+<div class="space-y-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant px-1" for="email">Student Email</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-secondary-container">mail</span>
+<input class="w-full h-[48px] pl-12 pr-4 bg-surface-container-lowest border-[#E5E7EB] border rounded-xl text-on-surface placeholder:text-secondary-fixed-dim transition-all focus:border-primary-container" id="email" placeholder="student@university.edu" type="email"/>
+</div>
+</div>
+<div class="space-y-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant px-1" for="password">Password</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-secondary-container">lock</span>
+<input class="w-full h-[48px] pl-12 pr-12 bg-surface-container-lowest border-[#E5E7EB] border rounded-xl text-on-surface placeholder:text-secondary-fixed-dim transition-all focus:border-primary-container" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 text-on-secondary-container hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex justify-end pt-1">
+<a class="font-label-sm text-label-sm text-primary hover:opacity-80 transition-opacity" href="#">Forgot password?</a>
+</div>
+<button class="w-full h-[48px] bg-primary-container text-on-primary font-label-md text-label-md rounded-xl shadow-lg hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2" type="submit">
+                    Sign in
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<div class="mt-stack-lg relative">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-[#E5E7EB]"></div>
+</div>
+<div class="relative flex justify-center text-label-sm uppercase">
+<span class="bg-white px-2 text-on-secondary-container">Demo Access</span>
+</div>
+</div>
+<!-- Demo Access Row -->
+<div class="grid grid-cols-3 gap-gutter mt-stack-md">
+<button class="flex flex-col items-center justify-center p-stack-sm border border-[#E5E7EB] rounded-xl hover:bg-surface-container-low transition-colors group">
+<span class="material-symbols-outlined text-secondary mb-1 group-hover:text-primary transition-colors">person</span>
+<span class="font-label-sm text-label-sm text-on-secondary-container">Rider</span>
+</button>
+<button class="flex flex-col items-center justify-center p-stack-sm border border-[#E5E7EB] rounded-xl hover:bg-surface-container-low transition-colors group">
+<span class="material-symbols-outlined text-secondary mb-1 group-hover:text-primary transition-colors">directions_car</span>
+<span class="font-label-sm text-label-sm text-on-secondary-container">Operator</span>
+</button>
+<button class="flex flex-col items-center justify-center p-stack-sm border border-[#E5E7EB] rounded-xl hover:bg-surface-container-low transition-colors group">
+<span class="material-symbols-outlined text-secondary mb-1 group-hover:text-primary transition-colors">admin_panel_settings</span>
+<span class="font-label-sm text-label-sm text-on-secondary-container">Admin</span>
+</button>
+</div>
+</div>
+<!-- Footer -->
+<div class="mt-stack-lg text-center animate-in fade-in duration-1000 delay-500">
+<p class="font-body-md text-body-md text-on-secondary-container">
+                New to CampusRide? 
+                <a class="text-primary font-bold hover:underline" href="#">Apply for verification</a>
+</p>
+<div class="mt-8 flex gap-stack-md justify-center opacity-60">
+<a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Safety</a>
+</div>
+</div>
+</main>
+<!-- Illustrative Decoration (Bento Style Preview) -->
+<div class="hidden lg:flex fixed bottom-12 right-12 w-64 h-64 pointer-events-none">
+<div class="relative w-full h-full">
+<div class="absolute inset-0 bg-white shadow-xl rounded-2xl p-4 transform rotate-6 animate-pulse translate-y-4">
+<div class="w-full h-24 bg-surface-container-highest rounded-lg mb-2 overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent"></div>
+<div class="absolute bottom-2 left-2 px-2 py-1 bg-primary text-white text-[10px] rounded-full">Coming Soon</div>
+</div>
+<div class="h-2 w-3/4 bg-surface-container-highest rounded-full mb-1"></div>
+<div class="h-2 w-1/2 bg-surface-container-highest rounded-full"></div>
+</div>
+<div class="absolute inset-0 bg-white shadow-2xl rounded-2xl p-4 transform -rotate-3 hover:rotate-0 transition-transform duration-500 cursor-help pointer-events-auto">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined">electric_bolt</span>
+</div>
+<div>
+<div class="font-label-sm text-on-surface">Eco-Fleet 2026</div>
+<div class="text-[10px] text-on-secondary-container">Fully Electric Shuttles</div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[10px]">
+<span>Carbon Saved</span>
+<span class="text-primary font-bold">1.2 Tons</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // Simple input focus effects and transitions
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.parentElement.querySelector('label').classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.parentElement.querySelector('label').classList.remove('text-primary');
+            });
+        });
+
+        // Demo button logic
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if(this.textContent.trim().toLowerCase().includes('signin') || this.textContent.trim().toLowerCase().includes('rider')) {
+                    // Visual feedback
+                    const ripple = document.createElement('div');
+                    ripple.className = 'absolute inset-0 bg-white/20 rounded-xl transition-opacity duration-300 opacity-0';
+                    this.appendChild(ripple);
+                    setTimeout(() => ripple.classList.add('opacity-100'), 10);
+                    setTimeout(() => ripple.classList.remove('opacity-100'), 400);
+                }
+            });
+        });
+    </script>
+</body></html>

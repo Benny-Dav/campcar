@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusRide - Rider Payment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#dce2f3",
+                        "inverse-surface": "#2a313d",
+                        "secondary-fixed-dim": "#c0c6db",
+                        "tertiary": "#a42f46",
+                        "outline-variant": "#e5bdbe",
+                        "tertiary-container": "#c5485d",
+                        "background": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#404758",
+                        "tertiary-fixed-dim": "#ffb2b9",
+                        "on-primary-container": "#fffaf9",
+                        "outline": "#906f70",
+                        "surface-container-high": "#e2e8f8",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#5c6274",
+                        "secondary-fixed": "#dce2f7",
+                        "primary-fixed-dim": "#ffb3b6",
+                        "secondary-container": "#d9dff5",
+                        "surface-variant": "#dce2f3",
+                        "on-surface-variant": "#5c3f40",
+                        "on-tertiary-fixed-variant": "#891933",
+                        "on-tertiary-fixed": "#400010",
+                        "tertiary-fixed": "#ffdadc",
+                        "on-tertiary-container": "#fffaf9",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#ffb3b6",
+                        "surface-tint": "#be0037",
+                        "on-secondary-fixed": "#141b2b",
+                        "on-primary-fixed-variant": "#920028",
+                        "surface-bright": "#f9f9ff",
+                        "primary-container": "#e11d48",
+                        "on-surface": "#151c27",
+                        "on-error": "#ffffff",
+                        "primary": "#b80035",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary": "#575e70",
+                        "primary-fixed": "#ffdada",
+                        "surface": "#f9f9ff",
+                        "surface-container": "#e7eefe",
+                        "on-background": "#151c27",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d3daea",
+                        "on-primary-fixed": "#40000c",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "status-pending": "#F59E0B"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sheet-padding": "20px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "page-margin": "16px",
+                        "gutter": "12px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-md": ["15px", { "lineHeight": "20px", "fontWeight": "700" }],
+                        "title-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "display-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    display: inline-block;
+    vertical-align: middle
+    }
+.map-bg {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBDO5DSflyWhl84e8iPmbjCLoQM5ziJrlKLf3cGSPHe7PvHUyzIZlqoaFWBPyTLnXKX_3hDx6TjBn0kpZ5F2FWmkGbNhH2EvPTdiiDxljrZhruRYATQk_oYozzdnc81fkKR_C4jjg1hhaeNyO2RdMXacrnLIm7JLB2sCOGK-Se1-NWGtFcTun2dZdn2N0EzX7XL5tVQStX-hhFpt3gi6gR7UnW2ZB0x7Z0SBICNXtqjqoy5pr3mRnIGtACHmEasPaj3n9suIlwUIz4);
+    background-size: cover;
+    background-position: center
+    }
+.glass-sheet {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px)
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background selection:bg-primary-container selection:text-white min-h-screen overflow-hidden flex flex-col">
+<!-- Top App Bar (Shared Component) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-page-margin py-stack-sm bg-transparent">
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white shadow-md text-primary hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="font-display-md text-display-md font-bold text-primary">CampusRide</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border-2 border-white shadow-sm overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A clean, professional headshot of a young male university student with a friendly expression. He is wearing a modern casual shirt. The lighting is soft and natural, typical of a bright campus environment. The background is a slightly blurred architectural detail of a modern university building." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABTxALoB8aFeFJ71AqhCenLktM5z-DcgzpHZO4AbFt2MIPhEiqzvxva-1HEbe1i-Xed8C0J0G61yjY5mvaHgc2HU_lzdOM9wERY9GGCZ7ghpQQfdOA6wpEqCAXbAwMTtBvY232gMkVi-mxCJyLq9ZuZBUFHYoC4SlmxbJRj0WJUfsvB3pYvY2VRKMU7BEiV29E9xOFOLtj6JoOcT5pY5RtbY-PabrkTFc97Zko4x_vzeGkA4iMTtYWPUVaTE999N9W6K1cWM2gPH8"/>
+</div>
+</header>
+<!-- Map Canvas (Background) -->
+<main class="flex-grow relative z-0 map-bg" data-location="Accra, Ghana">
+<!-- Floating Elements on Map -->
+<div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
+<!-- Pulse Marker (User Location) -->
+<div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-12 h-12 bg-primary/20 rounded-full animate-ping"></div>
+<div class="w-6 h-6 bg-primary border-2 border-white rounded-full shadow-lg z-10"></div>
+</div>
+</div>
+<!-- Destination Marker -->
+<div class="absolute top-1/4 right-1/4">
+<div class="flex flex-col items-center">
+<div class="bg-inverse-surface text-white px-3 py-1 rounded-full text-[10px] font-bold mb-1 shadow-md">Engineering Block</div>
+<span class="material-symbols-outlined text-inverse-surface text-4xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+</main>
+<!-- Payment Sheet (The Primary Task Interface) -->
+<div class="fixed bottom-0 left-0 w-full z-40">
+<div class="bg-surface-container-lowest rounded-t-[32px] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] px-page-margin pb-10 pt-stack-sm max-w-2xl mx-auto border-x border-t border-outline-variant/30">
+<!-- Grabber Handle -->
+<div class="w-10 h-1 bg-surface-container-highest rounded-full mx-auto mb-stack-lg"></div>
+<!-- Header & Status -->
+<div class="flex justify-between items-start mb-stack-lg">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Confirm Payment</h2>
+<p class="text-on-secondary-container font-body-md">Service powered by <span class="font-bold text-primary">Moolre</span></p>
+</div>
+<div class="bg-status-pending/10 text-status-pending px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">pending</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Pending</span>
+</div>
+</div>
+<!-- Total Amount Card -->
+<div class="bg-surface-container-low rounded-xl p-stack-md mb-stack-lg flex justify-between items-center border border-outline-variant/20">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Amount</p>
+<p class="font-display-lg text-display-lg text-on-surface">GHS 3.00</p>
+</div>
+<div class="bg-white p-2 rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-primary-container text-3xl" style="font-variation-settings: 'FILL' 1;">wallet</span>
+</div>
+</div>
+<!-- Payment Form -->
+<div class="space-y-stack-lg">
+<!-- Phone Number Input -->
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant mb-2 block">Mobile Money Number</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">+233</span>
+<input class="w-full h-14 pl-16 pr-4 bg-white border border-outline-variant/40 rounded-xl focus:border-primary focus:ring-1 focus:ring-primary transition-all text-display-md outline-none" placeholder="24 123 4567" type="tel" value="54 987 6543"/>
+</div>
+</div>
+<!-- Network Selector -->
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant mb-2 block">Select Provider</label>
+<div class="grid grid-cols-3 gap-gutter">
+<!-- Network Card: MTN -->
+<button class="network-card group flex flex-col items-center justify-center gap-2 p-3 rounded-xl border-2 border-primary bg-primary/5 transition-all active:scale-95" onclick="selectNetwork(this)">
+<div class="w-10 h-10 rounded-full bg-[#FFCC00] flex items-center justify-center text-[10px] font-black shadow-sm">MTN</div>
+<span class="font-label-sm text-label-sm text-primary">MTN</span>
+</button>
+<!-- Network Card: Telecel -->
+<button class="network-card group flex flex-col items-center justify-center gap-2 p-3 rounded-xl border border-outline-variant/30 bg-white hover:bg-surface-container-low transition-all active:scale-95" onclick="selectNetwork(this)">
+<div class="w-10 h-10 rounded-full bg-[#E60000] flex items-center justify-center text-white text-[10px] font-black shadow-sm">TELE</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Telecel</span>
+</button>
+<!-- Network Card: AirtelTigo -->
+<button class="network-card group flex flex-col items-center justify-center gap-2 p-3 rounded-xl border border-outline-variant/30 bg-white hover:bg-surface-container-low transition-all active:scale-95" onclick="selectNetwork(this)">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-red-500 flex items-center justify-center text-white text-[10px] font-black shadow-sm">AT</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">AirtelTigo</span>
+</button>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full h-14 bg-primary-container text-white font-label-md text-label-md rounded-xl shadow-lg shadow-primary-container/30 hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lock</span>
+                    Pay GHS 3.00
+                </button>
+<p class="text-center text-label-sm text-on-surface-variant/60 font-medium">
+                    Payments are encrypted and secure.
+                </p>
+</div>
+</div>
+</div>
+<!-- Bottom Nav Bar (Shared Component) - Hidden on Focused Transaction Screens -->
+<!-- Determined per 'Shell Visibility & Relevance' rule: Hidden to prioritize payment content -->
+<script>
+        function selectNetwork(element) {
+            // Remove active styles from all
+            document.querySelectorAll('.network-card').forEach(card => {
+                card.classList.remove('border-primary', 'bg-primary/5');
+                card.classList.add('border-outline-variant/30', 'bg-white');
+                const label = card.querySelector('span');
+                label.classList.remove('text-primary');
+                label.classList.add('text-on-surface-variant');
+            });
+            
+            // Add active styles to selected
+            element.classList.add('border-primary', 'bg-primary/5');
+            element.classList.remove('border-outline-variant/30', 'bg-white');
+            const label = element.querySelector('span');
+            label.classList.add('text-primary');
+            label.classList.remove('text-on-surface-variant');
+        }
+
+        // Lightweight entrance animation for the sheet
+        window.addEventListener('DOMContentLoaded', () => {
+            const sheet = document.querySelector('.fixed.bottom-0');
+            sheet.style.transform = 'translateY(100%)';
+            sheet.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+            setTimeout(() => {
+                sheet.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body></html>
