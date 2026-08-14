@@ -118,7 +118,7 @@ These are required for a strong buildathon demo.
 
 ### Rider
 
-* Demo login.
+* Rider-only mobile phone OTP login.
 * Select pickup.
 * Select drop-off.
 * View fare estimate.
@@ -130,7 +130,7 @@ These are required for a strong buildathon demo.
 
 ### Operator
 
-* Demo login.
+* Restricted operator access provisioned off-app for the MVP.
 * Toggle availability.
 * View pending ride.
 * Accept ride.
@@ -141,6 +141,7 @@ These are required for a strong buildathon demo.
 
 ### Admin
 
+* Restricted admin access provisioned off-app for the MVP.
 * View total rides.
 * View active rides.
 * View completed rides.
@@ -338,6 +339,16 @@ Recommended order:
 6. Add Moolre payment collection.
 7. Add admin financial visibility.
 8. Add polish, fallback paths, and pitch assets.
+
+### Auth Clarification
+
+Clarification saved on June 5, 2026:
+
+The public login page should be tailored to riders only and should use mobile phone OTP rather than email/password. The login page should not say or imply "demo access." Operators and admins should not have open public login choices in the rider app during the MVP. Their access should be provisioned off-app for now, then later moved to invite-only/operator-admin routes with stricter controls.
+
+Clarification saved on June 18, 2026:
+
+The rider signup flow should collect a rider name after OTP verification before completing account creation. The prototype may persist onboarding completion, rider session, and rider name in browser localStorage so refreshes do not force repeated onboarding/signup during demos. Production should replace this with real auth/session persistence.
 
 This order keeps the project demonstrable from the first week and reduces the risk of discovering integration problems too late.
 

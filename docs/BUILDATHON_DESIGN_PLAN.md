@@ -60,9 +60,9 @@ The app should feel like:
 
 ### Visual Strategy
 
-Use hot deep pink for energy, youthfulness, and momentum. Use dark navy/black for trust and seriousness. Use a warm blush background for calm and approachability. Use amber only for warning, pending, or attention states.
+Use a neutral transport palette for trust, clarity, and broad student appeal. White and blue-gray surfaces should carry most of the interface. Use deep CampusRide red as a brand/action accent for primary CTAs, selected states, map pins, and critical brand moments. Use campus green for environmental/map accents and amber only for warning, pending, or attention states.
 
-Do not overuse pink. A heavily pink UI may feel playful but less trustworthy. Most surfaces should be white or blush-tinted, with deep pink used for primary actions, active navigation, location pins, and selected states.
+Do not let rose, pink, or red dominate the environment. Large pink backgrounds can make the product feel more like a lifestyle or social app than a campus mobility service. The product should feel operational, safe, and useful first; the red brand color should add recognition and momentum without taking over the whole screen.
 
 ---
 
@@ -72,44 +72,46 @@ Do not overuse pink. A heavily pink UI may feel playful but less trustworthy. Mo
 
 | Role | Color | Usage |
 | ---- | ----- | ----- |
-| Primary | `#E11D48` | Primary CTA background, selected state fill, brand highlights |
-| Secondary | `#111827` | Main text, dark buttons, headers, trust anchor |
-| Background | `#FFF7F8` | App page background |
-| Accent | `#FB7185` | Soft highlights, route accents, secondary pink surfaces |
+| Primary | `#B80035` | Primary CTA background, selected state fill, brand highlights |
+| Secondary | `#243447` | Navigation, vehicle markers, trust/operations surfaces |
+| Background | `#F8FAFC` | App page background |
+| Accent | `#5F8F68` | Campus/map accents, route context, environmental detail |
 
 ### Extended UI Colors
 
 ```ts
 colors: {
-  primary: "#E11D48",
-  primaryHover: "#BE123C",
-  secondary: "#111827",
-  background: "#FFF7F8",
+  primary: "#B80035",
+  primaryHover: "#97002B",
+  secondary: "#243447",
+  background: "#F8FAFC",
   surface: "#FFFFFF",
-  accent: "#FB7185",
-  primarySoft: "#FFE4E6",
-  muted: "#6B7280",
-  border: "#E5E7EB",
-  inputBorder: "#D1D5DB",
-  disabledBg: "#E5E7EB",
-  disabledText: "#9CA3AF",
-  success: "#16A34A",
-  danger: "#DC2626",
+  surfaceLow: "#EEF2F6",
+  accent: "#5F8F68",
+  primarySoft: "#FBE8EE",
+  muted: "#64748B",
+  border: "#D8E0EA",
+  inputBorder: "#CBD5E1",
+  disabledBg: "#E2E8F0",
+  disabledText: "#94A3B8",
+  success: "#15803D",
+  danger: "#BA1A1A",
   info: "#2563EB",
-  warning: "#F59E0B"
+  warning: "#B45309"
 }
 ```
 
 ### Color Rules
 
-* Use `#FFF7F8` for the global app background.
+* Use `#F8FAFC` for the global app background.
 * Use `#FFFFFF` for cards, forms, and tables.
-* Use `#111827` for primary text.
-* Use `#6B7280` for secondary text.
-* Use `#E5E7EB` for borders and dividers.
-* Use `#E11D48` as a filled surface with white text for primary actions.
-* Use `#FFE4E6` as the soft selected-state background.
-* Do not use `#FB7185` or `#F59E0B` as small text on white.
+* Use `#151C27` for primary text.
+* Use `#64748B` for secondary text.
+* Use `#D8E0EA` for borders and dividers.
+* Use `#B80035` as a filled surface with white text for primary actions.
+* Use `#FBE8EE` as the soft selected-state background.
+* Use campus green `#5F8F68` for map/environment accents, not for primary CTAs.
+* Do not use pale rose, green, or amber as small text on white.
 * Do not rely on color alone for statuses. Always pair color with readable text.
 * Use green only for success/available/paid/completed.
 * Use red only for failed/cancelled/destructive actions.
@@ -159,29 +161,25 @@ Do not add a second font for the buildathon unless the core UI is already stable
 
 ### Breakpoints
 
+Clarification saved on June 5, 2026:
+
+All CampusRide product interfaces must be mobile-first and remain mobile-view sized even on larger screens. Desktop and tablet screens may center the mobile viewport or show non-product demo controls outside it, but the rider, operator, and admin product UI itself should not expand into a desktop dashboard layout during the MVP phase.
+
 | Screen | Target |
 | ------ | ------ |
-| `360px-430px` | Primary rider/operator mobile experience |
-| `768px+` | Tablet layout, optional two-column sections |
-| `1024px+` | Admin dashboard with sidebar and tables |
+| `360px-430px` | Primary product viewport for rider, operator, and admin |
+| `768px+` | Centered mobile product viewport, optional external demo controls |
+| `1024px+` | Centered mobile product viewport, optional external demo controls |
 
 ### Global Layout
 
-Rider and operator:
+Rider, operator, and admin:
 
 ```txt
 max-width: 430px;
 margin: 0 auto;
 min-height: 100dvh;
-background: #FFF7F8;
-```
-
-Admin:
-
-```txt
-desktop: sidebar + main content
-mobile/tablet: top navigation or tab navigation
-background: #FFF7F8;
+background: #F8FAFC;
 ```
 
 ### Spacing
@@ -199,11 +197,11 @@ background: #FFF7F8;
 
 ### Layout Rules
 
-* Use one main column for rider/operator pages.
-* Use a persistent mobile app shell for rider/operator.
+* Use one main column for rider/operator/admin pages.
+* Use a persistent mobile app shell for rider/operator/admin.
 * Use a top bar with page title and verification/safety indicator.
 * Use bottom navigation only for rider/operator.
-* Use admin sidebar on desktop.
+* Do not use an admin sidebar for the MVP; admin should use compact mobile tabs or segmented navigation.
 * Avoid cards inside cards.
 * Use dividers or grouped rows inside a card instead of nesting.
 * Keep fixed primary CTAs near the bottom only when useful and not blocking content.
@@ -320,7 +318,7 @@ Use for the main action on a screen.
 ```txt
 height: 48px;
 border-radius: 8px;
-background: #E11D48;
+background: #B80035;
 color: #FFFFFF;
 font-weight: 700;
 ```
@@ -419,7 +417,7 @@ Focus:
 
 ```txt
 border: #111827;
-ring: 2px #E11D48;
+ring: 2px #B80035;
 ```
 
 ### Form Rules
@@ -444,7 +442,7 @@ Fields:
 Network selector style:
 
 * Unselected: white card, gray border.
-* Selected: soft pink background, deep pink border, check icon.
+* Selected: soft brand-red tint background, brand-red border, check icon.
 
 Payment CTA:
 
@@ -459,7 +457,7 @@ Payment CTA:
 
 | System Status | User Label | Badge Color |
 | ------------- | ---------- | ----------- |
-| `requested` | Finding operator | Soft pink |
+| `requested` | Finding operator | Soft brand-red tint |
 | `accepted` | Operator assigned | Soft blue |
 | `arrived` | Operator at pickup | Soft amber |
 | `in_progress` | Ride in progress | Dark |
@@ -607,7 +605,7 @@ Design instructions:
 
 * Do not make this a landing page.
 * Keep copy short.
-* Use deep pink only for the main CTA and small brand mark.
+* Use brand red only for the main CTA and small brand mark.
 * Keep background light.
 
 ---
@@ -879,7 +877,7 @@ Design instructions:
 * Show only the valid next action.
 * Disable impossible actions.
 * Use dark button for `Start ride`.
-* Use primary deep pink button for `Accept ride` and `Complete ride`.
+* Use primary brand-red button for `Accept ride` and `Complete ride`.
 
 ---
 
@@ -1159,7 +1157,7 @@ Navigation rules:
 
 * Keep nav labels short.
 * Use icons plus text.
-* Active item should use dark text and deep pink indicator.
+* Active item should use dark text and brand-red indicator.
 * Inactive items should use muted text.
 
 ---
@@ -1171,8 +1169,8 @@ Add:
 * `manifest.json`.
 * App name: `CampusRide`.
 * Short name: `CampusRide`.
-* Theme color: `#E11D48`.
-* Background color: `#FFF7F8`.
+* Theme color: `#B80035`.
+* Background color: `#F8FAFC`.
 * App icons.
 * Responsive app shell.
 * Basic offline/error fallback.
@@ -1238,7 +1236,7 @@ interface PaymentAdapter {
 ## 18. Accessibility and Quality Rules
 
 * Normal text should meet 4.5:1 contrast where possible.
-* Do not use soft pink or amber as small text on white.
+* Do not use soft red tints or amber as small text on white.
 * Touch targets should be at least `44px`, preferably `48px`.
 * All inputs need visible labels.
 * All buttons need clear text labels.
@@ -1303,7 +1301,7 @@ The app may feel childish or visually noisy.
 
 Mitigation:
 
-Use deep pink mostly for CTAs, selected states, route accents, and brand highlights.
+Use brand red mostly for CTAs, selected states, route accents, and brand highlights.
 
 ### Generic Ride-Hailing Feel
 

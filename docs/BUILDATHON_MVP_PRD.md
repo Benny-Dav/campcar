@@ -152,7 +152,7 @@ Allow a student to request and pay for a short campus ride.
 
 ### Required Rider Features
 
-* Login/signup screen.
+* Mobile phone OTP login/signup screen.
 * Campus location selector.
 * Fare estimate display.
 * Request ride button.
@@ -183,7 +183,7 @@ Allow a student operator to receive, accept, and complete campus ride requests.
 
 ### Required Operator Features
 
-* Operator login.
+* Restricted operator access provisioned off-app for the MVP.
 * Availability toggle.
 * Pending ride card.
 * Accept ride action.
@@ -210,6 +210,7 @@ Allow the CampusRide team to monitor basic platform activity.
 
 ### Required Admin Features
 
+* Restricted admin access provisioned off-app for the MVP.
 * Admin dashboard overview.
 * Active rides table.
 * Completed rides table.
